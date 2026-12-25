@@ -1,0 +1,165 @@
+{% extends "layout.html"%}
+
+{% block title %}
+    Index
+
+
+{% endblock %}
+{% block main %}
+
+    <section>
+        <div class="container mt-5">
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+
+                    <div class="card shadow p-4">
+
+                        <h3 class="text-center mb-4">My Tasks</h3>
+                        <div class="row mb-4">
+                            <div class="col-md-8 mx-auto">
+                                <form action="/" method="GET" class="d-flex">
+
+                                    <input type="text" name="search" class="form-control me-2" placeholder="Search for a task..." value="{{ request.args.get('search', '') }} ">
+
+                                    <button class="btn btn-sz-primary">
+                                        Search
+                                    </button>
+                                    <a href="/" class="btn btn-secondary ms-2">Cancel</a>
+                                </form>
+                            </div>
+                        </div>
+
+                        <table class="table table-hover text-center align-middle table-purple-table">
+
+                            <thead class="table-purple">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Task</th>
+                                    <th>Status</th>
+                                    <th>Deadline</th>
+                                    <th>Days left</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for task in tasks %}
+
+
+
+
+
+
+
+
+
+                                    <tr class="{% if task.status == 'done' %}done-row {% elif task.remaining_days < 0 %}expired-row{% endif %} task-row" data-index="{{ loop.index0 }}">
+                                        <td class="task-id">{{task.id}}</td>
+                                        <td>
+                                            <form action="/detail" method="POST" class="d-inline">
+                                                <input type="hidden" name="task_id" value="{{ task.id }}">
+
+                                                <button type="submit" class="btn btn-link p-0 m-0 align-baseline text-decoration-none">
+                                                    {{ task.title }}
+                                                </button>
+                                            </form>
+
+                                        </td>
+
+                                        <td>{% if task.status == "done" %}
+
+                                            <span class="badge bg-success">Done</span>
+                                        {% elif task.status == "in_progress" %}
+
+                                            <span class="badge bg-primary">In Progress</span>
+                                        {% else %}
+
+                                            <span class="badge bg-dark">Pending</span>
+                                        {% endif %}
+
+
+
+
+
+                                        </td>
+                                        <td class="task-deadline">{{ task.deadline.strftime("%Y-%m-%d") }}</td>
+
+                                        <td>{% if task.status != "done" %}
+
+                                            {% if task.remaining_days > 0 %}
+                                                {{ task.remaining_days }}
+                                            {% elif task.remaining_days == 0 %}
+                                                Today
+                                            {% else %}
+                                                Overdue
+                                            {% endif %}
+
+                                        {% endif %}
+
+
+                                        </td>
+                                        <td>{% if task.status != "done" and task.remaining_days >= 0 %}
+
+                                            <form action="/done" method="POST" class="d-inline">
+                                                <input type="hidden" name="id" value="{{ task.id }}">
+                                                <button class="btn btn-success btn-sm" type="submit">Done</button>
+                                            </form>
+
+                                        {% endif %}
+                                            <a href="/edit?id={{ task.id }}" class="btn btn-light btn-sm">Edit</a>
+                                            <form action="/delete" method="POST" class="d-inline">
+                                                <input type="hidden" name="id" value="{{task.id}}">
+                                                <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('Are you sure to delete ?')">Delete</button>
+                                            </form>
+
+
+                                        </td>
+                                    </tr>
+
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                        <button id="showMoreBtn" class="btn btn-sm mt-3 btn-purple text-white">
+                            Show More
+                        </button>
+
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <script>
+        let visible = 5;
+
+        function updateRows() {
+            let rows = document.querySelectorAll(".task-row");
+
+            rows.forEach((row, index) => {
+                if (index < visible) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+
+            if (visible >= rows.length) {
+                document.getElementById("showMoreBtn").style.display = "none";
+            }
+        }
+
+
+        updateRows();
+
+
+        document.getElementById("showMoreBtn").addEventListener("click", function() {
+            visible += 5;
+            updateRows();
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "layout.html"%}
+
+{% block title %}
+    Edit
+
+
+{% endblock %}
+{% block main %}
+
+
+
+    <section>
+        <div class="container mt-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-12 col-md-8 col-lg-6">
+
+                    <div class="card p-4 shadow">
+
+                        <h3 class="text-center mb-4 text-purple">Edit Task</h3>
+
+                        <form method="post">
+
+                            <input class="form-control mb-3" name="title" placeholder="Task Title" value="{{task.title}}">
+
+                            <textarea class="form-control mb-3" name="description" placeholder="Task Description" rows="3">{{task.description}}</textarea>
+
+                            <input type="date" class="form-control mb-3" name="deadline" value="{{task.deadline}}">
+
+                            <select class="form-control mb-4" name="status">
+
+                                {% if task.status == "pending" %}
+                                    <option value="{{task.status}}">Pending</option>
+                                    <option value="in_progress">In Progress</option>
+                                    <option value="done">Completed</option>
+                                {% elif task.status == "in_progress" %}
+                                    <option value="{{task.status}}">In Progress</option>
+
+                                    <option value="pending">Pending</option>
+                                    <option value="done">Completed</option>
+                                {% else %}
+                                    <option value="{{task.status}}">Completed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="in_progress">In Progress</option>
+
+                                {% endif %}
+                            </select>
+
+                            <div class="d-flex justify-content-center">
+                                <button class="btn btn-purple px-5">
+                                    edit
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+{% endblock %}

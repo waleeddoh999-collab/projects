@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <title>ToDoList: {% block title %}{% endblock %}</title>
+
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="icon" type="image/x-icon" href="static/favicon.ico">
+
+        <link rel="stylesheet" href="static/bootstrap5.css">
+        <link rel="stylesheet" href="static/style.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    </head>
+
+
+    <body class="d-flex flex-column min-vh-100">
+
+        <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-transparent py-3">
+            <div class="container-fluid px-5">
+
+                <!-- Logo / Brand -->
+                <a class="navbar-brand d-flex align-items-center" href="/">
+                    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" style="width: 60px; height: 60px; object-fit: contain; margin-right: 10px;">
+
+                    <span style="font-weight: 700; font-size: 22px; color: #6f42c1;">
+                        ToDoList
+                    </span>
+                </a>
+
+                <!-- Toggle button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Links -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+
+                    <ul class="navbar-nav ms-auto align-items-center gap-2">
+
+                        {% if session["user_id"] %}
+
+                            <li class="nav-item">
+                                <a class="nav-link header-link px-3" href="/profile">Profile</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link header-link px-3" href="/addtask">Add</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link header-link px-3" href="/">Home</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="/logout" class="btn btn-sz-primary px-4">Logout</a>
+                            </li>
+
+                        {% else %}
+
+                            <li class="nav-item">
+                                <a class="nav-link header-link px-3" href="/about">About</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="/login" class="btn btn-sz-primary px-4">Login</a>
+                            </li>
+
+                        {% endif %}
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+
+        {% if get_flashed_messages() %}
+            <header>
+                <div class="alert text-white text-center mb-0" style="background-color: #6f42c1;">
+                    {{ get_flashed_messages() | join(" ") }}
+                </div>
+            </header>
+        {% endif %}
+
+        <div class="padding-container"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-grow-1">
+            {% block main %}{% endblock %}
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="text-center py-3 mt-5 border-top" style="background-color: #6f42c1; color: white;">
+            <p class="mb-0">© 2026 ToDoList | All Rights Reserved</p>
+        </footer>
+
+        <div class="padding-container"></div>
+
+    </body>
+    <script src="static/jquery.js"></script>
+    <script src="static/bootstrap5.js"></script>
+    <script src="static/script.js"></script>
+
+</html>

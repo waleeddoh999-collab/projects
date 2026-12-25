@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-1"></div>
+                <div class="col-12 col-sm-12 col-md-12 col-lg-10">
+                    <div class="card main-login-box">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="main-bg">
+                                    <img src="static/main.png" alt="Main" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-6 text-center">
+                                <div class="welcome-bg p-2">
+                                    <h6 class="mt-2">Welcome back!</h6>
+                                </div>
+
+                                <h4 class="text-center pt-5 mb-5">Login your account</h4>
+                                <form method="post">
+
+                                    <input type="text" class="form-control sz-form-control" placeholder="Username" name="username">
+
+                                    <input type="password" class="form-control sz-form-control mt-5" placeholder="Password" name="password">
+
+                                    <button class="btn btn-sz-primary login-btn mt-5 mb-4">Login</button>
+                                </form>
+
+                                <p>
+                                    Don’t have an account? <a href="/register" class="link"> Register</a>
+                                </p>
+
+                                <div class="padding-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-12 col-md-12 col-lg-1"></div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

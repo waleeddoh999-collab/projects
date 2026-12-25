@@ -1,0 +1,52 @@
+{% extends "layout.html"%}
+
+{% block title %}
+    Register
+
+
+{% endblock %}
+{% block main %}
+    <section>
+        <div class="container">
+            <div class="row justify-content-center">
+
+                <div class="col-12 col-md-8 col-lg-6">
+
+                    <div class="card main-login-box p-4">
+
+                        <div class="text-center">
+                            <div class="welcome-bg p-2">
+                                <h6 class="mt-2">Registration</h6>
+                            </div>
+
+                            <h4 class="pt-4 mb-4">Create your account</h4>
+                        </div>
+
+                        <form method="post">
+
+                            <input autocomplete="off" class="form-control sz-form-control" name="username" placeholder="Username">
+
+                            <input autocomplete="off" class="form-control sz-form-control mt-4" name="password" minlength="6" placeholder="Password" type="password">
+
+                            <input autocomplete="off" class="form-control sz-form-control mt-4" name="confirmation" minlength="6" placeholder="Confirm password" type="password">
+
+
+                            <br>
+                            <div class="d-flex justify-content-center mt-4">
+
+                                <button class="btn btn-sz-primary login-btn">
+                                    Register
+                                </button>
+                            </div>
+
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+{% endblock %}

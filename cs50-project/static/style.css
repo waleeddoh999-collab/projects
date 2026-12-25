@@ -1,0 +1,138 @@
+html,
+body {
+    font-family: 'Poppins', sans-serif !important;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.link {
+    color: #9357eb !important;
+    text-decoration: none !important;
+}
+
+.link:hover {
+    text-decoration: underline !important;
+}
+
+.btn-sz-primary {
+    margin-left: 20px;
+    color: white !important;
+    background-color: #9357eb;
+    box-shadow: none !important;
+}
+
+.btn-sz-primary:hover {
+    background-color: #8531ff;
+}
+
+.header-link:hover {
+    color: #9357eb !important;
+}
+
+.main-login-box {
+    margin: auto;
+    border: none !important;
+    box-shadow: 0 0 20px 0px #d9d9d9;
+}
+
+.main-bg {
+    height: 100%;
+    background-color: #9357eb;
+}
+
+.welcome-bg {
+    width: 40%;
+    margin-left: -5.5%;
+    color: white !important;
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+    background-color: #8531ff !important;
+}
+
+.sz-form-control {
+    width: 75%;
+    margin-left: 9%;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border-bottom: 2px solid #d3d3d3 !important;
+}
+
+.sz-form-control:focus {
+    border-bottom: 2px solid #9357eb !important;
+}
+
+.login-btn {
+    width: 30%;
+}
+
+
+.table-purple {
+    background-color: #6f42c1;
+    color: white;
+}
+
+.table-purple th {
+    background-color: #6f42c1;
+    color: white;
+    border-color: #6f42c1;
+}
+
+
+
+.text-purple {
+    color: #6f42c1;
+}
+
+.btn-purple {
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+}
+
+.btn-purple:hover {
+    background-color: #5a32a3;
+}
+
+.card {
+    border-radius: 15px;
+}
+
+.main-login-box {
+    border-radius: 20px;
+}
+
+.welcome-bg {
+    background: linear-gradient(45deg, #6f42c1, #8e44ad);
+    color: white;
+    border-radius: 10px;
+}
+
+input[disabled] {
+    background-color: #f8f9fa;
+    font-weight: bold;
+}
+
+
+
+.done-row {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+
+.done-row .task-id,
+.done-row .task-deadline {
+    text-decoration: line-through;
+}
+
+.expired-row {
+    background-color: #f8d7da;
+    color: #721c24;
+}

@@ -1,0 +1,79 @@
+{% extends "layout.html"%}
+
+{% block title %}
+    Profile
+
+
+{% endblock %}
+{% block main %}
+
+
+
+    <section>
+        <div class="container mt-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-12 col-md-8 col-lg-5">
+
+                    <div class="card main-login-box p-4 shadow-lg text-center">
+
+
+                        <div class="welcome-bg p-2 mb-3">
+                            <h6 class="mt-2">User Profile</h6>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <img src="static/user.jpg" class="rounded-circle" width="80" height="80">
+                        </div>
+
+                        <h4 class="mb-4">Welcome, {{ username }}</h4>
+
+
+                        <div class="text-start">
+                            <div class="mb-3">
+                                <label class="fw-bold">Username</label>
+                                <input class="form-control text-center" value="{{ username }}" disabled>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label class="fw-bold">User ID</label>
+                                <input class="form-control text-center" value="{{ user_id }}" disabled>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label class="fw-bold">Tasks Count</label>
+                                <input class="form-control text-center" value="{{ tasks_count }}" disabled>
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex justify-content-center gap-2 mt-4">
+
+                            <a href="/changepass" class="btn btn-sz-primary px-4">
+                                Change Password
+                            </a>
+
+
+
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "layout.html"%}
+
+{% block title %}
+    About
+
+
+{% endblock %}
+{% block main %}
+
+
+    <section>
+        <div class="container mt-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-12 col-md-9 col-lg-7">
+
+                    <div class="card main-login-box p-4 shadow-lg">
+
+                    <!-- Header -->
+                        <div class="text-center mb-4">
+                            <div class="welcome-bg p-2">
+                                <h6 class="mt-2">About This App</h6>
+                            </div>
+
+                            <h4 class="pt-3">ToDoList Project</h4>
+                        </div>
+
+
+                        <p class="text-center">
+                            This ToDo List web application was built using Flask, Bootstrap, and SQLite.
+                            It allows users to manage their tasks in an easy and organized way.
+                        </p>
+
+                        <hr>
+
+                        <ul>
+                            <li>✔ User authentication (register & login)</li>
+                            <li>✔ Add, edit, and delete tasks</li>
+                            <li>✔ Mark tasks as pending, in progress, or done</li>
+                            <li>✔ Set deadlines for tasks</li>
+                            <li>✔ Track remaining time for each task</li>
+                            <li>✔ Search for tasks</li>
+                            <li>✔ User profile management</li>
+                        </ul>
+
+                        <hr>
+
+                        <div class="text-center">
+                            <h6 class="mb-3">Developer</h6>
+                            <p class="fw-bold">WaLeeD Doh</p>
+                        </div>
+
+
+                        <div class="d-flex justify-content-center mt-4">
+                            <a href="/" class="btn btn-sz-primary px-4">
+                                Back to Home
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+{% endblock %}
